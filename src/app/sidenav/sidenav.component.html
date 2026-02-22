@@ -1,0 +1,45 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="(isHandset$ | async) === false">
+    <mat-toolbar>Menu</mat-toolbar>
+    <mat-nav-list>
+      @for (link of links; let i = $index; track i;) {
+      <span class="link-wrapper" (btnValue)="link.name">
+        <button matFlatButton mat-list-item [matMenuTriggerFor]="projects" type="button" [id]="link.id" class="nav-btn"
+          [routerLink]="`/` + link.name" (click)="getActiveRoute(link)">{{link.name}}</button>
+      </span>
+      }<mat-menu #projects="matMenu" xPosition="before">
+        <button mat-menu-item type="button" (click)="btnValue.set('syntax')">Syntax Gym</button>
+        <button mat-menu-item type="button">Event Visualizer</button>
+      </mat-menu>
+
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      @if (isHandset$ | async) {
+      <button type="button" class="nav-toggle" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
+        <mat-icon class="nav-toggle" aria-label="Side nav toggle icon">menu</mat-icon>
+      </button>
+      }
+      <span>pfolio</span>
+    </mat-toolbar>
+    <!-- Add Content Here -->
+
+    @if(isActive) {
+
+
+    <ng-container *ngComponentOutlet="currentComponent" currentId="currentId.set(idToUpdate)"></ng-container>
+
+
+    }
+    <router-outlet>
+    </router-outlet>
+
+
+
+    <div>placeholder container text</div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

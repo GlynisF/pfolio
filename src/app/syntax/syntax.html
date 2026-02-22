@@ -1,0 +1,257 @@
+<div class="container">
+  <section class="panel panel_1">
+    <div class="header-container">
+      <h1 class="lexend-display-3">Syntax Gym</h1>
+
+      <div class="description-container">
+        <span class="description">
+          Syntax Gym is a conceptual <i class="caps">ui/ux</i> design project
+          created with a specific user demographic in mind. The primary
+          objective was to design a seamless user experience that guides
+          individuals through the process of signing up for fitness classes
+          offered by Syntax Gym. The project followed a user-centered design
+          process to ensure the interface is intuitive, accessible
+          (<i class="caps">wcag</i>-compliant), and visually clear. Each screen
+          emphasizes a straightforward user flow and includes a prominent call
+          to action to motivate engagement and minimize friction.
+        </span>
+      </div>
+
+      <figure class="hero">
+        @for (img of heroImages; track $index) {
+        <img class="hero_image" [src]="img.src" #heroImg />
+        }
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel panel_2">
+    <div class="summary">
+      <div class="overview">
+        <div class="header-lg">Overview</div>
+
+        <div class="desc-container">
+          <span class="title text"><strong>Scope</strong></span>
+          <p class="text">
+            The concept for this project was developed using a structured UI/UX
+            design process and divided into two phases. In the first phase, our
+            team conducted contextual inquiries, developed personas, and created
+            a user flow chart to define key user interactions. In the second
+            phase, I individually handled the wireframing, design system, and
+            prototype design, ensuring the final product aligned with user needs
+            and accessibility standards.
+          </p>
+        </div>
+
+        <div class="desc-container">
+          <span class="title text title-role"><strong>Role</strong></span>
+          <p class="text">Team Leader</p>
+        </div>
+
+        <div class="desc-container">
+          <span class="title text"><strong>Responsibilities</strong></span>
+          <p class="text">
+            Coordinate group activities, delegate tasks, enforce/evaluate time
+            management, oversee completion, ensure deadlines are met, and submit
+            assignments on behalf of the group.
+          </p>
+        </div>
+
+        <div class="desc-container">
+          <span class="title text"><strong>Goal</strong></span>
+          <p class="text">
+            Design an accessible, user-friendly, and intuitive website that
+            streamlines the group class sign-up process by minimizing friction
+            and frustration—enabling gym members to easily register for classes,
+            guiding them towards a smooth & positive experience.
+          </p>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="execution">
+          <div class="header-lg">Execution</div>
+
+          <div class="desc-container">
+            <span class="title text"><strong>Summary</strong></span>
+            <p class="text">
+              Each page was designed with clear, consistent calls to action that
+              guided users toward class sign-up. Strategic imagery and
+              progressive disclosure were used to highlight key features and
+              present information in digestible steps. The design adhered to
+              WCAG and A11y accessibility standards, ensuring usability for
+              individuals of all experience levels.
+            </p>
+          </div>
+        </div>
+
+        <div class="desc-container processes">
+          <span class="title text tech-title"><strong>Tools, Technology & Methods</strong></span>
+          <mat-chip-listbox class="chip-box" aria-label="Technologies used">
+            <mat-chip>Figma</mat-chip>
+            <mat-chip>Prototyping</mat-chip>
+            <mat-chip>Components</mat-chip>
+            <mat-chip>Product Design</mat-chip>
+            <mat-chip>Wireframes</mat-chip>
+            <mat-chip>A11y</mat-chip>
+            <mat-chip>Moodboarding</mat-chip>
+            <mat-chip>Screen Design</mat-chip>
+            <mat-chip>Device Testing</mat-chip>
+            <mat-chip>Information Architecture</mat-chip>
+            <mat-chip>Design Systems</mat-chip>
+            <mat-chip>Progressive Disclosure</mat-chip>
+            <mat-chip>Accessibility</mat-chip>
+            <mat-chip>UI Design</mat-chip>
+            <mat-chip>Branding</mat-chip>
+            <mat-chip>Heuristic Evaluation</mat-chip>
+            <mat-chip>User Research</mat-chip>
+            <mat-chip>Responsive Design</mat-chip>
+            <mat-chip>Personas</mat-chip>
+            <mat-chip>Site Maps</mat-chip>
+            <mat-chip>Card Sorting</mat-chip>
+          </mat-chip-listbox>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="panel panel_3" id="panel_3">
+    <div class="wireframes">
+      <mat-tab-group animationDuration="2000ms" mat-stretch-tabs="true" mat-tabs-align="start"
+        matTabHeaderPosition="above" dynamicHeight>
+
+        <!-- WIREFRAMES TAB -->
+        <mat-tab label="Wireframes" class="wf-tab">
+          <section class="panel panel_4 carousel-wrapper">
+            <button matIconButton (click)="onPrevWf()" class="navWf prev">
+              <mat-icon>arrow_circle_left</mat-icon>
+            </button>
+
+            <div class="scroll-container" #scroller (wheel)="onWheel($event)">
+              @for (icon of wireframes; track $index) {
+              <div class="slide">
+                <img [src]="icon.url" alt="Wireframe image" />
+              </div>
+              }
+            </div>
+
+            <button matIconButton (click)="onNextWf()" class="navWf next">
+              <mat-icon>arrow_circle_right</mat-icon>
+            </button>
+          </section>
+
+
+        </mat-tab>
+
+        <!-- MOODBOARD -->
+        <mat-tab label="Moodboard">
+          <section class="panel panel_5">
+            <div class="moodboard-wrapper">
+              <mat-icon class="moodboard-icon mb-icon1" svgIcon="moodboard1"></mat-icon>
+            </div>
+            <div class="moodboard-wrapper">
+              <mat-icon class="moodboard-icon mb-icon2" svgIcon="moodboard2"></mat-icon>
+            </div>
+          </section>
+        </mat-tab>
+
+        <!-- PROTOTYPES TAB -->
+        <mat-tab label="Prototypes">
+          <div class="gallery-wrap">
+            <button mat-icon-button type="button" id="backBtn" class="navProto" (click)="prev()">
+              <mat-icon>arrow_circle_left</mat-icon>
+            </button>
+
+            <div class="gallery">
+              @for (prototype of prototypes; track $index) {
+              <div class="img-wrap" (click)="fullscreenProto($index)">
+                <span>
+                  <img [src]="prototype.url" class="proto-img" [id]="prototype.id" alt="Website prototype design" />
+                </span>
+              </div>
+              }
+            </div>
+
+            <button mat-icon-button type="button" id="nextBtn" class="navProto" (click)="next()">
+              <mat-icon>arrow_circle_right</mat-icon>
+            </button>
+          </div>
+
+          @if (modalOpen) {
+          <div class="modal-wrap">
+            <div class="modal fullscreen" [class.show]="modalOpen">
+              <span class="close" (click)="closeModal()">&times;</span>
+
+              <button mat-icon-button type="button" class="modal-nav left" (click)="prevModal()">
+                <mat-icon>arrow_left</mat-icon>
+              </button>
+
+              <div class="modal-inner">
+                <img [src]="selectedProto.url" class="modal-content" alt="Prototype design image" />
+                <div class="caption">{{ selectedProto.label }}</div>
+              </div>
+
+              <button matIconButton="filled" type="button" class="modal-nav right" (click)="nextModal()">
+                <mat-icon>arrow_right</mat-icon>
+              </button>
+            </div>
+          </div>
+          }
+
+        </mat-tab>
+
+        <!-- DESIGN SYSTEMS TAB -->
+        <mat-tab>
+          <ng-template mat-tab-label>
+            Design Systems
+            <button matIconButton type="button" class="matMenuItem" [matMenuTriggerFor]="designSystem">
+              <mat-icon class="drop-down-btn">arrow_drop_down</mat-icon>
+            </button>
+
+          </ng-template>
+
+          <mat-menu #designSystem="matMenu" xPosition="before">
+            <button mat-menu-item type="button" (click)="switchDesignView('color') ">Color
+              Pallette</button>
+            <button mat-menu-item type="button" (click)="switchDesignView('type')">Typography</button>
+          </mat-menu>
+
+          <div class="color-container design-sys" #wfWrapper>
+            @if(activeDesignView === 'color') {
+
+            <div class="header-lg color-sys-header">Color System</div>
+            <mat-grid-list gutterSize="50px" rowHeight="16:9" cols="12" class="color-list">
+              @for (icon of colors; track $index) {
+              <mat-grid-tile rowspan="4" colspan="4" class="color-grid-tile">
+                <div class="icon-wrapper">
+                  <mat-icon class="color-icon" [svgIcon]="icon.name">{{ icon.name }}</mat-icon>
+                </div>
+              </mat-grid-tile>
+              }
+            </mat-grid-list>
+            }
+          </div>
+
+          @if(activeDesignView === 'type') {
+          <div class="typog-container design-sys">
+            <div class="header-lg typography-header">Typography System</div>
+
+            <mat-grid-list rowHeight="16:9" cols="12">
+              @for (icon of typog; track $index) {
+              <mat-grid-tile rowspan="4" colspan="4" class="typog-grid-tile">
+                <div class="icon-wrapper">
+                  <mat-icon [class]="icon.class" [svgIcon]="icon.name">{{ icon.name }}</mat-icon>
+                </div>
+              </mat-grid-tile>
+              }
+            </mat-grid-list>
+          </div>
+          }
+
+        </mat-tab>
+
+      </mat-tab-group>
+    </div>
+  </section>
+</div>
