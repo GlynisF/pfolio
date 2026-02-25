@@ -138,7 +138,7 @@ export class Syntax implements OnInit, AfterViewInit {
     this.colors.push(
       { name: "primary", url: this.dir + "/designSys/primary.svg" },
       { name: "secondary", url: this.dir + "/designSys/secondary.svg" },
-      { name: "teritary", url: this.dir + "/designSys/teritary.svg" },
+      { name: "teritary", url: this.dir + "/designSys/tertiary.svg" },
       { name: "light", url: this.dir + "/designSys/light.svg" },
       { name: "error", url: this.dir + "/designSys/error.svg" },
       { name: "success", url: this.dir + "/designSys/success.svg" },

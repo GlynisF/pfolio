@@ -6,11 +6,12 @@ import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/cor
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideMomentDateAdapter } from '@angular/material-moment-adapter';
 import { OverlayContainer, FullscreenOverlayContainer } from '@angular/cdk/overlay';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-
+    provideClientHydration(withEventReplay()),
     provideRouter(
       routes,
       withComponentInputBinding(),
@@ -23,9 +24,7 @@ export const appConfig: ApplicationConfig = {
         resolveNavigationPromiseOnError: false,
       })
     ),
-
     provideZoneChangeDetection({ eventCoalescing: true }),
-
     { provide: MAT_DATE_LOCALE, useValue: 'en-US' },
     { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline' } },
     { provide: OverlayContainer, useClass: FullscreenOverlayContainer },

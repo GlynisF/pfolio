@@ -1,24 +1,11 @@
-<mat-grid-list>
-    <mat-grid-tile></mat-grid-tile>
-</mat-grid-list>
-
 <div class="projects-container">
 
-    <h2>Projects</h2>
-
-    <!-- Optional internal project navigation -->
-    <nav class="project-subnav">
-        <button mat-button routerLink="syntax" routerLinkActive="active-link">
-            Syntax Gym
-        </button>
-
-        <button mat-button routerLink="resume" routerLinkActive="active-link">
-            Resume Project
-        </button>
-    </nav>
-
-    <mat-divider></mat-divider>
-
+    <mat-grid-list rowHeight="fit" gapSize="3rem" cols="2">
+        <mat-grid-tile>Wireframes</mat-grid-tile>
+        <mat-grid-tile>Moodboard</mat-grid-tile>
+        <mat-grid-tile>Prototypes</mat-grid-tile>
+        <mat-grid-tile>Design Files</mat-grid-tile>
+    </mat-grid-list>
     <!-- Child routes render here -->
     <div class="project-content">
         <router-outlet></router-outlet>

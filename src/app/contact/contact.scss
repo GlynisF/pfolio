@@ -1,0 +1,124 @@
+.container {
+    margin: 0 3rem;
+}
+mat-grid-list.projects-grid {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0 auto;
+}
+
+mat-grid-tile {
+    display: flex;
+//    / background-color: coral;
+   
+
+}
+
+.projects-grid-tile {
+    justify-content: flex-start;
+    align-items: center;
+  
+    
+}
+
+
+
+.proj-header {
+    font-size: 35px;  
+    font-weight: 500;
+    line-height: 2%;
+    letter-spacing: -0.3;
+}
+
+.proj-header:hover {
+    transform: scale(1.25);
+    font-weight: 800;
+}
+
+.mat-grid-tile:has(.proj-header:hover) {
+    background-color: pink;
+    background-clip: border-box;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Ensure full height works properly */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden; /* Hide scroll bars when a card is full screen */
+}
+
+/* 1. The initial card container */
+.flip-card {
+    width: 300px;
+    height: 200px;
+    background-color: transparent;
+    perspective: 1000px; /* Gives the 3D effect a better look */
+    transition: all 0.5s ease; /* Smooth transition for size and position changes */
+    position: relative;
+    z-index: 1; /* Ensure it's above other cards initially */
+}
+
+/* 2. The inner container for positioning and transition */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s; /* Standard flip transition */
+    transform-style: preserve-3d;
+}
+
+/* 3. Position the front and back sides */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hide the back side when facing away */
+    border-radius: 6px;
+}
+
+/* Style the back side to be initially flipped */
+.flip-card-back {
+    transform: rotateY(180deg);
+    /* Add specific styling like background color */
+    background-color: #f1f1f1;
+}
+
+/* 4. The flipped state (triggered by JavaScript class toggle) */
+.flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* 5. The full screen state (triggered by JavaScript class toggle) */
+.flip-card.fullscreen {
+    position: fixed; /* Fixes it to the viewport */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Full viewport width */
+    height: 100vh; /* Full viewport height */
+    z-index: 9999; /* Bring to front of everything */
+    margin: 0;
+    /* Optional: padding if content shouldn't touch edges */
+}

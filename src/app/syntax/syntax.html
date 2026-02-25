@@ -118,7 +118,7 @@
 
   <section class="panel panel_3" id="panel_3">
     <div class="wireframes">
-      <mat-tab-group animationDuration="2000ms" mat-stretch-tabs="true" mat-tabs-align="start"
+      <mat-tab-group animationDuration="2000ms" mat-stretch-tabs="true" mat-tabs-align="center"
         matTabHeaderPosition="above" dynamicHeight>
 
         <!-- WIREFRAMES TAB -->
@@ -221,7 +221,7 @@
             @if(activeDesignView === 'color') {
 
             <div class="header-lg color-sys-header">Color System</div>
-            <mat-grid-list gutterSize="50px" rowHeight="16:9" cols="12" class="color-list">
+            <mat-grid-list gutterSize="25px" rowHeight="16:9" cols="12" class="color-list">
               @for (icon of colors; track $index) {
               <mat-grid-tile rowspan="4" colspan="4" class="color-grid-tile">
                 <div class="icon-wrapper">
