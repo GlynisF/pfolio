@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { wireframes, colors, typog, prototypes } from './syntax/image-service';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -13,11 +14,26 @@ export interface Icons {
 export class IconService {
   [x: string]: any;
   private icons: Icons[] = [];
+  private wireframes: any[] = wireframes;
+  private colors: any[] = colors;
+  private typog: any[] = typog;
+  private prototypes: any[] = prototypes;
 
   constructor(
     private iconRegistry: MatIconRegistry,
     private sanitizer: DomSanitizer
-  ) { }
+  ) {   // icon registration
+    wireframes.forEach(img => {
+      this.registerIconWithName(img.name, img.url);
+    })
+
+    colors.forEach(img => {
+      this.registerIconWithName(img.name, img.url);
+    })
+
+    typog.forEach(img => {
+      this.registerIconWithName(img.name, img.url)
+    }) }
 
   /** Adds an icon to the local list (no registration) */
   addIcon(name: string, url?: string): void {

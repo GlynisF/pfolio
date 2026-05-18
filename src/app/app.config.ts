@@ -11,7 +11,6 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideClientHydration(withEventReplay()),
     provideRouter(
       routes,
       withComponentInputBinding(),
@@ -31,7 +30,6 @@ export const appConfig: ApplicationConfig = {
 
     provideHttpClient(withFetch(), withJsonpSupport()),
     provideNativeDateAdapter(),
-
     provideMomentDateAdapter({
       parse: {
         dateInput: ['YYYY-MM-DD', 'DD-MM-YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'],

@@ -22,7 +22,76 @@ mat-grid-tile {
     
 }
 
+.proj-header {
+    font-size: 35px;  
+    font-weight: 500;
+    line-height: 2%;
+    letter-spacing: -0.3;
+}
 
+.proj-header:hover {
+    transform: scale(1.25);
+    font-weight: 800;
+}
+
+.mat-grid-tile:has(.proj-header:hover) {
+    background-color: pink;
+    background-clip: border-box;
+}
+
+
+div.flip-card-wf-grid {
+    background: white;
+    width: 500px;
+    height: auto;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-snap-type: x mandatory;
+    scroll-snap-align: center;
+   // padding: 0 50px;
+    margin: 0 auto;
+}
+
+.flip-card-wf-wrapper {
+    display: inline-block;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+mat-icon.wf-icon {
+    width: 475px;
+    height: auto;
+    box-shadow: var(--mat-sys-level2);
+    border-radius: 1rem;
+    margin: 0 auto;
+    background-color: white; 
+    padding: .5rem 1rem;
+}
+
+.container {
+    margin: 0 3rem;
+}
+mat-grid-list.projects-grid {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0 auto;
+}
+
+mat-grid-tile {
+    display: flex;
+//    / background-color: coral;
+   
+
+}
+
+.projects-grid-tile {
+    justify-content: flex-start;
+    align-items: center;
+  
+    
+}
 
 .proj-header {
     font-size: 35px;  
@@ -42,22 +111,42 @@ mat-grid-tile {
 }
 
 
+.flip-card.is-flipped div.flip-card-wf-grid {
+    background: white;
+    width: 500px;
+    height: auto;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-snap-type: x mandatory;
+    scroll-snap-align: center;
+   // padding: 0 50px;
+   // margin: 0 auto;
+}
 
+.flip-card-wf-wrapper {
+    display: inline-block;
+    justify-content: start;
+    align-items: center;
+    object-fit: contain;
+    padding: 1rem;
+}
 
+mat-icon.wf-icon {
+    width: 475px;
+    height: auto;
+    box-shadow: var(--mat-sys-level2);
+    border-radius: 1rem;
+  //  margin: 0 auto;
+    background-color: white; 
+    padding: .5rem 1rem;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+.flip-card.is-flipped section {
+    display: flex;
+   //justify-content: flex-start;
+   // align-items: center;
+    margin: 0 auto;
+}
 
 
 
@@ -71,13 +160,16 @@ html, body {
 
 /* 1. The initial card container */
 .flip-card {
-    width: 300px;
-    height: 200px;
-    background-color: transparent;
+    width: 500px;
+    height: auto;
+    background-color: pink;
     perspective: 1000px; /* Gives the 3D effect a better look */
     transition: all 0.5s ease; /* Smooth transition for size and position changes */
     position: relative;
     z-index: 1; /* Ensure it's above other cards initially */
+    & ::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 /* 2. The inner container for positioning and transition */
@@ -88,6 +180,9 @@ html, body {
     text-align: center;
     transition: transform 0.8s; /* Standard flip transition */
     transform-style: preserve-3d;
+    & :hover {
+        cursor: pointer;
+    }
 }
 
 /* 3. Position the front and back sides */
@@ -102,8 +197,7 @@ html, body {
 /* Style the back side to be initially flipped */
 .flip-card-back {
     transform: rotateY(180deg);
-    /* Add specific styling like background color */
-    background-color: #f1f1f1;
+   // background-color: white;
 }
 
 /* 4. The flipped state (triggered by JavaScript class toggle) */
@@ -120,5 +214,88 @@ html, body {
     height: 100vh; /* Full viewport height */
     z-index: 9999; /* Bring to front of everything */
     margin: 0;
-    /* Optional: padding if content shouldn't touch edges */
+    
+
+    & .flip-card-front {
+        visibility: collapse;
+    }
+    & .flip-card-back {
+        background-color: white;
+    }
+    
 }
+
+.flip-back-container {
+    display: flex;
+   // flex-direction: column;       /* horizontal */
+    align-items: center;       /* vertically centered */
+    justify-content: center;   /* center whole row */
+    gap: 1rem;                 /* space between button / image / button */
+    width: 100%;
+    margin: 0 auto;
+}
+
+.fullscreen button.nav-btn {
+    display: flex;
+    justify-content: flex-start;
+    align-items: start;
+    width: 50px;
+    height: 50px;
+    margin: 0;
+}
+     .mat_mdc_button__ripple {
+        width: inherit;
+        height: inherit;
+    }
+     mat-icon.icon-btn {
+        font-size: 30px;
+    }
+
+     .mat-focus-indicator {
+        width: fit-content;
+        height: fit-content;
+    }
+
+     .mat-mdc-button-touch-target {
+        width: 25%;
+        height: 25%;
+    }
+
+     .mat-ripple-mat-mdc-button-ripple {
+        width: 25%;
+        height: 25%;
+    
+     }
+    .btn-container {
+        display: block;
+        justify-content: start;
+        align-items: start;
+    }
+
+    button.back-btn {
+        justify-content: flex-end;
+        align-items: flex-end;
+    }
+
+
+
+
+
+section {
+ //  // display: flex;
+    margin: 0 auto;
+}
+
+.flip-card-section {
+    height: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+
+
+   
+    
+    
+

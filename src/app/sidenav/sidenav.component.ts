@@ -66,7 +66,7 @@ export class SidenavComponent implements OnInit {
   isExpanded: boolean = true;
 
 
-  isFlipped: InputSignal<boolean> = input(false);
+  
 
   @Output() btnValue: WritableSignal<string> = signal('');
   @Output() currentId: WritableSignal<number> = signal(0);
@@ -81,7 +81,6 @@ export class SidenavComponent implements OnInit {
   fixedTopGap: number | string = 0;
   fixedBottomGap: number | string = 0;
 
-  profileComponent = computed(() => (this.isFlipped() ? TemplateRef : null))
 
 
 

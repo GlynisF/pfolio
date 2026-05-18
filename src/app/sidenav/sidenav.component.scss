@@ -1,4 +1,4 @@
-@use '@angular/material' as mat;
+@use '@angular/material'as mat;
 
 .sidenav-container {
   height: 100%;
@@ -6,7 +6,7 @@
 
 .sidenav {
   width: 200px;
-  background-color: white;
+  background-color: pink;
   overflow: hidden;
 }
 
@@ -34,6 +34,7 @@ mat-toolbar {
   top: 0;
   z-index: 1;
 }
+
 button.nav-toggle {
   width: 25%;
   height: 25%;
@@ -51,10 +52,8 @@ button.nav-toggle {
   height: 100%;
   text-align: start;
   margin-bottom: 2rem;
-    @include mat.button-overrides((
-      text-label-text-size: 2rem,
-      text-label-text-color: black
-    ))
+  @include mat.button-overrides((text-label-text-size: 2rem,
+      text-label-text-color: black))
 }
 
 .mat-toolbar:not(m.mat-toolbar.tool-menu) {
@@ -101,7 +100,8 @@ div.project-wrapper {
   gap: .05rem;
 }
 
-button.nav-toggle, mat-icon.expand-btn{
+button.nav-toggle,
+mat-icon.expand-btn {
   display: flex;
   width: 25%;
   height: 25%;
@@ -112,7 +112,8 @@ button.nav-toggle {
   font-weight: 600;
 }
 
-.nav-toggle, .expand-btn {
+.nav-toggle,
+.expand-btn {
   display: block;
   justify-content: center;
   align-items: flex-start;
@@ -133,7 +134,7 @@ mat-icon.expand-btn-icon {
 .expand-btn-icon:hover {
   color: var(--mat-sys-tertiary);
   transform: scale(1.5);
- 
+
 
 }
 
@@ -147,7 +148,8 @@ mat-icon.expand-btn-icon {
 
 }
 
-.evisualizer-btn, syntax-btn {
+.evisualizer-btn,
+syntax-btn {
   display: block;
 }
 
@@ -156,14 +158,12 @@ mat-list.project-list {
   display: flex;
   flex-wrap: wrap;
   padding-left: 16px;
-  padding-top:  0;
+  padding-top: 0;
   margin-top: 0;
-  @include mat.button-overrides((
-      text-label-text-size: 1.25rem,
+  @include mat.button-overrides((text-label-text-size: 1.25rem,
       text-label-text-color: black,
-      text-label-text-font: "Outfit, sans-serif" 
+      text-label-text-font: "Outfit, sans-serif"
     ))
-    
 }
 
 .project-list {
@@ -176,5 +176,5 @@ mat-list.project-list {
   font-style: italic;
   font-weight: regular;
   font-family: 'Outfit', sans-serif;
-  
+
 }

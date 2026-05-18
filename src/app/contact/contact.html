@@ -1,0 +1,30 @@
+<section class="flip-card-section">
+    <div #flipCard class="flip-card" (click)="onCardClick()">
+        <div class="flip-card-inner">
+            <div *ngIf="!isFlipped" class="flip-card-front">
+                <!-- Front content (e.g., image, title) -->
+                <h1>Wireframes</h1>
+            </div>
+            <div *ngIf="isFlipped" class="flip-card-back">
+                <div class="flip-back-container">
+                <!-- back content -->
+                 <button mat-icon-button type="button" class="back-btn nav-btn"><mat-icon class="icon-btn">arrow_left_alt</mat-icon></button>
+                <div class="flip-card-wf-grid">
+                    @for(frame of wf; let i = $index; track i) {
+                    <div class="flip-card-wf-wrapper">
+                        <mat-icon class="wf-icon" [svgIcon]="frame.name">{{frame.name}}</mat-icon>
+                    </div>
+                    }
+                </div>
+                <div class="btn-container">
+                <button mat-icon-button type="button" class="forward-btn nav-btn"><mat-icon class="icon-btn">arrow_right_alt</mat-icon>
+                </button>
+                </div>
+                </div> 
+                
+                
+            </div>
+
+        </div>
+    </div>
+    </section>

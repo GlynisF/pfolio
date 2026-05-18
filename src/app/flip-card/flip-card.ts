@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, input, Input, InputSignal, TemplateRef } from '@angular/core';
 import { MaterialCompsModule } from "../materialcomps/materialcomps.module";
 
 @Component({
@@ -8,9 +8,10 @@ import { MaterialCompsModule } from "../materialcomps/materialcomps.module";
   styleUrl: './flip-card.scss',
 })
 export class FlipCard {
-  @Input() frontTitle: string = 'Front Side';
-  @Input() backDescription: string = '';
-  @Input({ required: true }) imageUrl!: string; // Mandatory input
+  isFlipped: InputSignal<boolean> = input(false);
+  
+
+  profileComponent = computed(() => (this.isFlipped() ? TemplateRef : null))
 }
 
 
