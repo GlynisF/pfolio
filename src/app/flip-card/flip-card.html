@@ -1,0 +1,46 @@
+
+<div class="flip-card" onclick="this.classList.toggle('is-flipped'); this.classList.toggle('fullscreen');">
+    <div class="flip-card-inner">
+        <div class="flip-card-front">
+            <!-- Front content (e.g., image, title) -->
+            <h1>Front Side</h1>
+        </div>
+        <div class="flip-card-back">
+            <!-- Back content (e.g., details, a close button) -->
+            <h1>Back Side (Full Screen)</h1>
+            <p>More information here...</p>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container">
+    <mat-grid-list rowSize="1:1" cols="12" gapSize="5rem" class="projects-grid">
+        <mat-grid-tile colspan="6" rowspan="3" class="project-grid-tile">
+            <div class="flip-card" onclick="this.classList.toggle('is-flipped'); this.classList.toggle('fullscreen');">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <!-- Front content (e.g., image, title) -->
+                        <h1>Front Side</h1>
+                    </div>
+                    <div class="flip-card-back">
+                        <!-- Back content (e.g., details, a close button) -->
+                        <h1>Back Side (Full Screen)</h1>
+                        <p>More information here...</p>
+                    </div>
+                </div>
+            </div>
+
+        </mat-grid-tile>
+        <mat-grid-tile colspan="6" rowspan="3" class="project-grid-tile">
+            <span class="proj-header moodboard-header">Moodboard</span>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="6" rowspan="3" class="project-grid-tile">
+            <span class="proj-header design-sys-header">Design Systems</span>
+        </mat-grid-tile>
+        <mat-grid-tile colspan="6" rowspan="3" class="project-grid-tile">
+            <span class="proj-header prototype-header">Prototypes</span>
+        </mat-grid-tile>
+    </mat-grid-list>
+</div>

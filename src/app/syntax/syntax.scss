@@ -33,6 +33,7 @@ section.panel {
   padding: 0;
 }
 
+
 .panel {
   top: 0;
   height: 100%;
@@ -55,6 +56,18 @@ section.panel {
   margin: 0 auto;
 }
 
+div.grid-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 25%;
+}
+
+.col-1,
+div.col-2 {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 /** END GLOBAL */
 /** HEADERS, TEXT & TITLES */
 
@@ -67,16 +80,19 @@ section.panel {
   width: auto;
   padding: 0;
   margin: 1rem 0 .25rem 0;
-  font: var(--mat-sys-display-large);
-  font-weight: 800;
-  line-height: 1.3;
+  font-family: 'Outfit', sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.7;
   text-indent: 5.15rem;
-  transform: scale(1.15);
+  letter-spacing: .010rem;
   font-variant-caps: all-petite-caps;
+
 }
 
 .right-col .header-lg {
-  text-indent: 5.25rem;
+  // text-indent: 5.25rem;
+  text-align: center;
 }
 
 h1 {
@@ -105,12 +121,13 @@ strong {
   justify-content: space-between;
   align-items: center;
   width: auto;
-  max-width: 65ch;
+  max-width: 70ch;
   font-family: var(--mat-sys-plain-font-family);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   text-align: justify;
   text-justify: newspaper;
+  margin-top: .25rem;
 }
 
 /** END HEADERS */
@@ -165,6 +182,8 @@ span.description {
   text-align-last: left;
   vertical-align: middle;
 }
+
+
 
 div.description-container {
   display: flex;
@@ -235,55 +254,89 @@ span.year {
   width: 100%;
 }
 
-.summary {
+section.panel_2 {
+  margin: 0 auto;
+}
+
+
+div.summary {
   display: grid;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: start;
   grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  gap: 2rem;
+  margin: 0 auto;
+
 }
 
 .overview,
 .execution {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
   width: 100%;
   margin: 0 auto;
   text-align: start;
   vertical-align: text-bottom;
 }
 
+.panel_2 div.header-lg {
+  display: flex;
+  transform: scale(2);
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 1.5rem auto;
+
+}
+
 .desc-container {
   max-width: 100%;
+
 }
 
 .chip-box {
   display: grid;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: stretch;
   grid-template-columns: minmax(min-content, 1fr);
-  gap: 2rem;
-  margin: 0;
+  gap: 4rem;
+  width: 80ch;
+
 }
+
+
 
 mat-chip {
-  width: 30%;
+  width: fit-content;
   max-width: 100%;
   margin-bottom: 1rem;
-  @include mat.chips-overrides((elevated-container-color: var(--mat-sys-teritary)));
+  padding: 1rem 2rem;
+  color: black;
+  @include mat.chips-overrides((label-text-font: 'Roboto Mono',
+      label-text-weight: 400,
+      label-text-color: var(--mat-sys-tertiary)));
 }
 
+.left-col,
+div.right-col {
+  margin: 0 auto;
+  padding: 1rem;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.title {
+  margin-bottom: 0;
+}
 
 /** --------- END SUMMARY*/
 /** --------- TABS */
 
-mat-tab-body {
+.mat-tab-body {
   flex: 1 0 100%;
   max-width: 100%;
   max-height: 100%;
-  margin: 2rem auto;
+  margin: 1rem auto;
 }
 
 .mat-tab-group {
@@ -292,9 +345,21 @@ mat-tab-body {
   display: flex;
   overflow: hidden;
   justify-content: flex-start;
-  align-items: stretch;
+  align-items: center;
   max-width: 100vw;
   max-height: 100%;
+  margin: 0 3rem;
+  padding: 0 3rem;
+}
+
+mat-tab-group {
+  @include mat.tabs-overrides((label-text-font: 'Roboto Mono',
+      label-text-weight: 400,
+      label-text-size: 16px,
+      inactive-label-text-color: rgba(0, 0, 0, 0.514),
+      label-text-line-height: 1.7%,
+    ));
+
 }
 
 
@@ -307,25 +372,43 @@ div.mat-mdc-tab-body-wrapper {
   margin: 0 auto;
 }
 
-.mat-tab-header {
-  width: 100vw;
+
+div.mat-tab-header {
+  text-indent: 5.15rem;
 }
+
+.mat-tab-header {
+  width: 50vw;
+  margin: 0 1rem;
+  font-family: 'Outfit';
+  font-weight: 400;
+
+}
+
+div.mat-mdc-tab-labels {
+  justify-content: space-between;
+  align-items: center;
+}
+
 
 /** ---------- WIREFRAMES*/
 .scroll-container {
   display: flex;
   width: 100%;
   max-width: 900px;
-  height: 100%;     // visual width of carousel
+  height: 100%; // visual width of carousel
   margin: 0 auto;
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  scroll-snap-stop: always;
-  will-change: transform;
-  transition:  transform 1s ease;
+  white-space: nowrap;
+  // scroll-snap-stop: always;
+  //will-change: transform;
+  transition: transform 1s ease;
+  pointer-events: none;
 }
+
 .scroll-container::-webkit-scrollbar {
   display: none;
 }
@@ -334,7 +417,8 @@ div.mat-mdc-tab-body-wrapper {
 .slide {
   flex: 0 0 100%;
   scroll-snap-align: start;
-
+  overflow-x: auto;
+  white-space: nowrap;
   display: flex;
   justify-content: center;
   align-content: flex-start;
@@ -360,7 +444,7 @@ div.mat-mdc-tab-body-wrapper {
   flex: 0 0 auto;
   height: fit-content;
   width: fit-content;
- // display: flex;
+  // display: flex;
   justify-content: center;
   align-items: center;
   align-content: center;
@@ -373,27 +457,24 @@ div.mat-mdc-tab-body-wrapper {
 }
 
 button.navWfm,
-button.navProto  {
+button.navProto {
   display: block;
-  @include mat.icon-button-overrides((
-  icon-size: 60px,
-  icon-color: var(--mat-sys-on-surface),
-));
+  @include mat.icon-button-overrides((icon-size: 60px,
+      icon-color: var(--mat-sys-on-surface),
+    ));
   text-align: center;
   place-content: center;
   place-items: center;
   margin: 0 auto;
 }
 
-button.navWf:hover, button.navProto:hover {
+button.navWf:hover,
+button.navProto:hover {
   background-color: transparent;
-    @include mat.icon-button-overrides((
-  hover-state-layer-opacity: 0.0,
-  pressed-state-layer-opacity: 0.5,
-  focus-state-layer-opacity: 0.1,
-  state-layer-color: var(--mat-sys-tertiary)
-
-));
+  @include mat.icon-button-overrides((hover-state-layer-opacity: 0.0,
+      pressed-state-layer-opacity: 0.5,
+      focus-state-layer-opacity: 0.1,
+      state-layer-color: var(--mat-sys-tertiary)));
 
 }
 
@@ -415,6 +496,9 @@ button.navWf:hover, button.navProto:hover {
   align-items: center;
   margin: 0 auto;
   gap: .25rem;
+  overflow-x: auto;
+  white-space: nowrap;
+
 
 }
 
@@ -431,6 +515,9 @@ frame.slide {
 
 div.wireframes {
   height: 100%;
+  margin: 0 4rem;
+  justify-content: start;
+  align-items: center;
 }
 
 .panel_4 {
@@ -539,7 +626,8 @@ mat-icon.scroll-icon-x {
 
 /* special scales you had */
 
-span:has(#confirm-details-proto), span:has(#calendar) {
+span:has(#confirm-details-proto),
+span:has(#calendar) {
   margin: 0 auto;
   width: 50%;
   height: fit-content;
@@ -826,7 +914,7 @@ div#modal-show .modal-inner img#calendar-proto-id {
   display: flex;
   justify-content: center;
   align-items: center;
-   padding: 1rem;
+  padding: 1rem;
 }
 
 /* IMAGE STYLING */
@@ -843,13 +931,12 @@ div#modal-show .modal-inner img#calendar-proto-id {
   justify-content: center;
   align-items: center;
   margin: 8px auto;
-
 }
 
 
 
 span:has(.proto-img) {
- box-shadow: var(--mat-sys-level3);
+  box-shadow: var(--mat-sys-level3);
   border-radius: 1rem;
 
 }
@@ -868,7 +955,7 @@ span:has(.proto-img) {
   display: block;
   justify-content: start;
   align-items: start;
-  width: 100%;
+  width: 80%;
   height: auto;
   margin: 2rem auto;
   // margin: 3rem 0;
@@ -956,23 +1043,34 @@ mat-icon.typog-icon:hover {
   padding: 3rem;
 }
 
-.design-sys .mat-grid-tile {
+div.design-sys .mat-grid-tile {
   max-width: 100%;
+  width: 100%;
+  height: fit-content;
   display: flex;
-  justify-content: flex-start;
+  justify-content: start;
   align-items: flex-start;
-  padding: 1rem;
+  padding: 0 .5rem;
+  margin: 0 auto;
+
 }
 
 .design-sys .mat-grid-tile-content {
   width: 100%;
-  flex: auto 1 auto;
+  height: fit-content;
+  flex: 1 1 100%;
 }
 
+div.design-sys {
+  padding: 0 auto;
+  margin: 0 auto;
+}
 
 mat-grid-list {
+  display: flex;
   width: 100%;
   height: 100vh;
+  margin-top: .25rem;
 }
 
 .panel_5 {
@@ -991,16 +1089,13 @@ mat-grid-list {
 
 
 button.matMenuItem {
-  @include mat.icon-button-overrides((
+  @include mat.icon-button-overrides((icon-size: 20px,
 
-  icon-size: 20px,
-
-  icon-color: var(--mat-sys-on-surface),
+      icon-color: var(--mat-sys-on-surface),
 
 
-  ripple-color: var(--mat-sys-primary)
-));
- // font-size: 48px;
+      ripple-color: var(--mat-sys-primary)));
+  // font-size: 48px;
   text-align: center;
   vertical-align: bottom;
   margin: 0 auto;
@@ -1036,7 +1131,8 @@ mat-icon.drop-down-btn {
 
 .color-sys-header,
 .typography-header {
-  padding-left: 5rem;
+  padding-left: 8rem;
+  margin: 1rem auto 0 auto;
 }
 
 .icon-wrapper {
@@ -1093,14 +1189,80 @@ mat-icon.drop-down-btn {
   // flex-direction: row;
   gap: 3rem;
   /* spacing between icons */
-  overflow-x: auto;
-  /* enable horizontal scrolling */
   overflow-y: hidden;
+  /* enable horizontal scrolling */
   white-space: nowrap;
   /* prevents wrapping */
   padding: 8px 0;
   width: 50%;
 }
+
+
+/** flip card */
+.flip-card {
+  width: 300px;
+  height: 200px;
+  background-color: transparent;
+  perspective: 1000px;
+  /* Gives the 3D effect a better look */
+  transition: all 0.5s ease;
+  /* Smooth transition for size and position changes */
+  position: relative;
+  z-index: 1;
+  /* Ensure it's above other cards initially */
+}
+
+/* 2. The inner container for positioning and transition */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  /* Standard flip transition */
+  transform-style: preserve-3d;
+}
+
+/* 3. Position the front and back sides */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  /* Hide the back side when facing away */
+  border-radius: 6px;
+}
+
+/* Style the back side to be initially flipped */
+.flip-card-back {
+  transform: rotateY(180deg);
+  /* Add specific styling like background color */
+  background-color: #f1f1f1;
+}
+
+/* 4. The flipped state (triggered by JavaScript class toggle) */
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 5. The full screen state (triggered by JavaScript class toggle) */
+.flip-card.fullscreen {
+  position: fixed;
+  /* Fixes it to the viewport */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  /* Full viewport width */
+  height: 100vh;
+  /* Full viewport height */
+  z-index: 9999;
+  /* Bring to front of everything */
+  margin: 0;
+  pointer-events: none;
+  /* Optional: padding if content shouldn't touch edges */
+}
+
 
 
 
@@ -1153,9 +1315,7 @@ mat-icon.drop-down-btn {
     text-wrap-mode: nowrap;
   }
 
-  .text {
-    width: 50ch;
-  }
+
 
   .summary {
     display: flex;
@@ -1227,6 +1387,7 @@ mat-icon.drop-down-btn {
     display: flex;
     justify-content: end;
     align-items: flex-end;
+
   }
 
   .header-container {
@@ -1241,7 +1402,7 @@ mat-icon.drop-down-btn {
     font-size: 1.25rem;
     text-align: justify;
     text-justify: distribute-all-lines;
-    padding: 0 1rem;
+    padding: 0 2rem;
     flex: 1 1 100%;
   }
 
@@ -1259,11 +1420,13 @@ mat-icon.drop-down-btn {
   }
 
   .header-lg {
-    transform: scale(1.5);
+    transform: scale(2);
     padding-left: 1rem;
     text-align: center;
     margin: 0 auto 2rem auto;
+
   }
+
 
   .title strong {
     font-size: 1.75rem;
@@ -1273,7 +1436,7 @@ mat-icon.drop-down-btn {
 
   .tech-title {
     text-align: center;
-    margin: 0 auto;
+    margin: 2rem auto;
   }
 
   div.year {
@@ -1329,6 +1492,8 @@ mat-icon.drop-down-btn {
 
   mat-chip {
     width: 100%;
+    margin: 0 auto;
+
   }
 
 
@@ -1337,6 +1502,7 @@ mat-icon.drop-down-btn {
   .wireframes {
     overflow-y: scroll;
     height: 100vh;
+    margin: 0 3rem;
   }
 
   .wf-tab .mat-tab-content {

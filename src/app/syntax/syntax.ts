@@ -13,16 +13,9 @@ import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { InertiaPlugin } from 'gsap/all';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { MatMenuModule } from '@angular/material/menu';
-
+import { wireframes, colors, prototypes, heroImages, typog } from './image-service';
 //prototypes
-export const prototypes: any[] = [{ name: 'homepage', url: 'projectImages/proto/homepage.svg', label: 'My Membership (Homepage)', class: 'proto-svg' },
-{ name: 'search_classes', url: 'projectImages/proto/search_classes.svg', label: 'Search Classes', class: 'proto-svg' },
-{ name: 'select_class', url: 'projectImages/proto/select_class.svg', label: 'Select Class', class: 'proto-svg' },
-{ name: 'class_details', url: 'projectImages/proto/class_details.svg', label: 'Class Details', class: 'proto-svg' },
-{ name: 'enrollment_confirmation', url: 'projectImages/proto/enrollment_confirmation.svg', label: 'Signup Confirmation', class: 'proto-svg' },
-{ name: 'confirm_date', url: 'projectImages/proto/confirm_date.svg', label: 'Select Date', class: 'calendar proto-svg' },
-{ name: 'enrollment', url: 'projectImages/proto/enrollment.svg', label: 'Confirm Details', class: 'confirm_details proto-svg' }
-];
+
 
 //gsap register plugin
 gsap.registerPlugin(ScrollToPlugin, ScrollTrigger, ScrollSmoother, Draggable, InertiaPlugin);
@@ -48,11 +41,11 @@ export class Syntax implements OnInit, AfterViewInit {
   dir = 'projectImages';
   proto = 'proto';
 
-  wireframes: any[] = [];
-  heroImages: any[] = [];
-  prototypes: any[] = [];
-  typog: any[] = [];
-  colors: any[] = [];
+  wireframes: any[] = wireframes;
+  heroImages: any[] = heroImages;
+  prototypes: any[] = prototypes;
+  typog: any[] = typog;
+  colors: any[] = colors;
 
   modalOpen = false;
 
@@ -134,67 +127,67 @@ export class Syntax implements OnInit, AfterViewInit {
 
 
 
-
-    this.colors.push(
-      { name: "primary", url: this.dir + "/designSys/primary.svg" },
-      { name: "secondary", url: this.dir + "/designSys/secondary.svg" },
-      { name: "teritary", url: this.dir + "/designSys/teritary.svg" },
-      { name: "light", url: this.dir + "/designSys/light.svg" },
-      { name: "error", url: this.dir + "/designSys/error.svg" },
-      { name: "success", url: this.dir + "/designSys/success.svg" },
-      { name: "neutral", url: this.dir + "/designSys/neutral.svg" },
-      { name: "gradient", url: this.dir + "/designSys/gradient.svg" },
-    )
-
-    this.typog.push(
-      { name: "headers", url: this.dir + "/designSys/typog/headers.svg", class: "typog1 typog-icon", },
-      { name: "header2", url: this.dir + "/designSys/typog/header2.svg", class: "typog2 typog-icon" },
-      { name: "header3", url: this.dir + "/designSys/typog/header3.svg", class: "typog3 typog-icon", },
-      { name: "subtitle", url: this.dir + "/designSys/typog/subtitle.svg", class: "typog4 typog-icon" },
-      { name: "body", url: this.dir + "/designSys/typog/body.svg", class: "typog5 typog-icon" },
-      { name: "bold", url: this.dir + "/designSys/typog/bold.svg", class: "typog6 typog-icon" },
-      { name: "small", url: this.dir + "/designSys/typog/small.svg", class: "typog7 typog-icon" },
-      { name: "button", url: this.dir + "/designSys/typog/button.svg", class: "typog8 typog-icon" },
-      { name: "links", url: this.dir + "/designSys/typog/links.svg", class: "typog9 typog-icon" }
-    );
-
-    //wireframes
-    this.wireframes.push(
-      // { name: 'wf_spread', img: sanitizer.bypassSecurityTrustResourceUrl(this.dir + '/wireframes/wf_spread.svg'), class: 'active frame_1 frame', divClass: 'box', label: "Syntax Gym wireframes" },
-      { name: 'homepage_wf', url: this.dir + '/wireframes/homepage.svg', class: 'frame_2 frame', divClass: 'box', label: "Homepage" },
-      { name: 'search_wf', url: this.dir + '/wireframes/search_classes.svg', class: 'frame_3 frame', divClass: 'box', label: "Search Classes" },
-      { name: 'select_wf', url: this.dir + '/wireframes/select_class.svg', class: 'frame_4 frame', divClass: 'box', label: "Select Class" },
-      { name: 'confirm_wf', url: this.dir + '/wireframes/confirmation.svg', class: 'frame_5 frame', divClass: 'box final', label: "Signup Confirmation" }
-    );
-    //hero images
-    this.heroImages.push(
-      { src: this.dir + '/hero_main.jpg', class: 'hero_img' },
-      { src: this.dir + '/heroWeight.jpg', class: 'hero_img' },
-      { src: this.dir + '/hero_swim.jpg', class: 'hero_img' },
-      { src: this.dir + '/hero_yoga.jpg', class: 'hero_img' }
-    );
-    //prototypes
-    this.prototypes.push(
-      { name: 'homepage', url: this.dir + '/proto/homepage.svg', label: 'My Membership (Homepage)', id: 'homepage-proto' },
-      { name: 'search_classes', url: this.dir + '/proto/search_classes.svg', label: 'Search Classes', id: 'search-proto' },
-      { name: 'select_class', url: this.dir + '/proto/select_class.svg', label: 'Select Class', id: 'select-proto' },
-      { name: 'class_details', url: this.dir + '/proto/class_details.svg', label: 'Class Details', id: 'details-proto' },
-      { name: 'enrollment_confirmation', url: this.dir + '/proto/enrollment_confirmation.svg', label: 'Signup Confirmation', id: 'enroll-confirm-proto' },
-      { name: 'confirm_date', url: this.dir + '/proto/confirm_date.svg', label: 'Select Date', id: 'calendar' },
-      { name: 'enrollment', url: this.dir + '/proto/enrollment.svg', label: 'Confirm Details', id: 'confirm-details-proto' }
-    );
+    /**
+        this.colors.push(
+          { name: "primary", url: this.dir + "/designSys/primary.svg" },
+          { name: "secondary", url: this.dir + "/designSys/secondary.svg" },
+          { name: "teritary", url: this.dir + "/designSys/tertiary.svg" },
+          { name: "light", url: this.dir + "/designSys/light.svg" },
+          { name: "error", url: this.dir + "/designSys/error.svg" },
+          { name: "success", url: this.dir + "/designSys/success.svg" },
+          { name: "neutral", url: this.dir + "/designSys/neutral.svg" },
+          { name: "gradient", url: this.dir + "/designSys/gradient.svg" },
+        )
+    
+        this.typog.push(
+          { name: "headers", url: this.dir + "/designSys/typog/headers.svg", class: "typog1 typog-icon", },
+          { name: "header2", url: this.dir + "/designSys/typog/header2.svg", class: "typog2 typog-icon" },
+          { name: "header3", url: this.dir + "/designSys/typog/header3.svg", class: "typog3 typog-icon", },
+          { name: "subtitle", url: this.dir + "/designSys/typog/subtitle.svg", class: "typog4 typog-icon" },
+          { name: "body", url: this.dir + "/designSys/typog/body.svg", class: "typog5 typog-icon" },
+          { name: "bold", url: this.dir + "/designSys/typog/bold.svg", class: "typog6 typog-icon" },
+          { name: "small", url: this.dir + "/designSys/typog/small.svg", class: "typog7 typog-icon" },
+          { name: "button", url: this.dir + "/designSys/typog/button.svg", class: "typog8 typog-icon" },
+          { name: "links", url: this.dir + "/designSys/typog/links.svg", class: "typog9 typog-icon" }
+        );
+    
+        //wireframes
+        this.wireframes.push(
+          // { name: 'wf_spread', img: sanitizer.bypassSecurityTrustResourceUrl(this.dir + '/wireframes/wf_spread.svg'), class: 'active frame_1 frame', divClass: 'box', label: "Syntax Gym wireframes" },
+          { name: 'homepage_wf', url: this.dir + '/wireframes/homepage.svg', class: 'frame_2 frame', divClass: 'box', label: "Homepage" },
+          { name: 'search_wf', url: this.dir + '/wireframes/search_classes.svg', class: 'frame_3 frame', divClass: 'box', label: "Search Classes" },
+          { name: 'select_wf', url: this.dir + '/wireframes/select_class.svg', class: 'frame_4 frame', divClass: 'box', label: "Select Class" },
+          { name: 'confirm_wf', url: this.dir + '/wireframes/confirmation.svg', class: 'frame_5 frame', divClass: 'box final', label: "Signup Confirmation" }
+        );
+        //hero images
+        this.heroImages.push(
+          { src: this.dir + '/hero_main.jpg', class: 'hero_img' },
+          { src: this.dir + '/heroWeight.jpg', class: 'hero_img' },
+          { src: this.dir + '/hero_swim.jpg', class: 'hero_img' },
+          { src: this.dir + '/hero_yoga.jpg', class: 'hero_img' }
+        );
+        //prototypes
+        this.prototypes.push(
+          { name: 'homepage', url: this.dir + '/proto/homepage.svg', label: 'My Membership (Homepage)', id: 'homepage-proto' },
+          { name: 'search_classes', url: this.dir + '/proto/search_classes.svg', label: 'Search Classes', id: 'search-proto' },
+          { name: 'select_class', url: this.dir + '/proto/select_class.svg', label: 'Select Class', id: 'select-proto' },
+          { name: 'class_details', url: this.dir + '/proto/class_details.svg', label: 'Class Details', id: 'details-proto' },
+          { name: 'enrollment_confirmation', url: this.dir + '/proto/enrollment_confirmation.svg', label: 'Signup Confirmation', id: 'enroll-confirm-proto' },
+          { name: 'confirm_date', url: this.dir + '/proto/confirm_date.svg', label: 'Select Date', id: 'calendar' },
+          { name: 'enrollment', url: this.dir + '/proto/enrollment.svg', label: 'Confirm Details', id: 'confirm-details-proto' }
+        );*/
 
 
     // icon registration
-    this.wireframes.forEach(img => {
+    wireframes.forEach(img => {
       this.iconService.registerIconWithName(img.name, img.url);
     })
 
-    this.colors.forEach(img => {
+    colors.forEach(img => {
       this.iconService.registerIconWithName(img.name, img.url);
     })
 
-    this.typog.forEach(img => {
+    typog.forEach(img => {
       this.iconService.registerIconWithName(img.name, img.url)
     })
   }
@@ -216,6 +209,8 @@ export class Syntax implements OnInit, AfterViewInit {
 
   }
 
+
+
   onTouchStart(event: TouchEvent) {
     this.touchStartX = event.changedTouches[0].screenX;
   }
@@ -228,7 +223,7 @@ export class Syntax implements OnInit, AfterViewInit {
   handleSwipe() {
     const swipeDistance = this.touchStartX - this.touchEndX;
 
-    if (swipeDistance > 50 && this.currentIndex < this.wireframes.length - 1) {
+    if (swipeDistance > 50 && this.currentIndex < wireframes.length - 1) {
       this.currentIndex++;
     }
 
@@ -320,9 +315,24 @@ export class Syntax implements OnInit, AfterViewInit {
 
 
 
+  init() {
+    // Add this script to your HTML file, linking it to your card elements
+    const cards = document.querySelectorAll('.flip-card');
 
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+        card.classList.toggle('fullscreen');
+        // You might also need to manage body overflow if you have multiple cards
+        if (card.classList.contains('fullscreen')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = 'auto';
+        }
+      });
+    });
 
-
+  }
   /**PROTOTYPE SWIPE LOGIC + FULL SCREEN LOGIC */
 
   horizontalGallery() {
@@ -351,7 +361,7 @@ export class Syntax implements OnInit, AfterViewInit {
 
   fullscreenProto(index: number) {
     this.modalOpen = true;
-    this.selectedProto = this.prototypes[index];
+    this.selectedProto = prototypes[index];
     let fs = document.querySelector(".modal-fullscreen") as HTMLElement;
     document.addEventListener("keydown", (event) => {
       // Note that "F" is case-sensitive (uppercase):
@@ -390,24 +400,24 @@ export class Syntax implements OnInit, AfterViewInit {
 
   prevModal() {
     if (!this.selectedProto) return;
-    const index = this.prototypes.indexOf(this.selectedProto);
-    const prevIndex = (index - 1 + this.prototypes.length) % this.prototypes.length;
-    this.selectedProto = this.prototypes[prevIndex];
+    const index = prototypes.indexOf(this.selectedProto);
+    const prevIndex = (index - 1 + prototypes.length) % prototypes.length;
+    this.selectedProto = prototypes[prevIndex];
     setTimeout(() => this.initZoom(), 50); // re-init zoom on new image
   }
 
   nextModal() {
     if (!this.selectedProto) return;
-    const index = this.prototypes.indexOf(this.selectedProto);
-    const nextIndex = (index + 1) % this.prototypes.length;
-    this.selectedProto = this.prototypes[nextIndex];
+    const index = prototypes.indexOf(this.selectedProto);
+    const nextIndex = (index + 1) % prototypes.length;
+    this.selectedProto = prototypes[nextIndex];
     setTimeout(() => this.initZoom(), 50); // re-init zoom on new image
   }
 
 
 
   openModal(index: number) {
-    this.selectedProto = this.prototypes[index];
+    this.selectedProto = prototypes[index];
     this.modalOpen = true;
 
     setTimeout(() => {
@@ -664,6 +674,14 @@ export class Syntax implements OnInit, AfterViewInit {
       ScrollTrigger.refresh();
     });
   }
+
+
+
+
+
+
+
+
 }
 
 

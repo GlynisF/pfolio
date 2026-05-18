@@ -1,42 +1,66 @@
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav #drawer class="sidenav" fixedInViewport [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+  <mat-sidenav #drawer class="sidenav" [fixedInViewport]="fixedInViewport" [fixedBottomGap]="fixedBottomGap"
+    [fixedTopGap]="fixedTopGap" [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
     [mode]="(isHandset$ | async) ? 'over' : 'side'" [opened]="(isHandset$ | async) === false">
-    <mat-toolbar>Menu</mat-toolbar>
+    <mat-toolbar class="tool-menu"><span>Menu</span>
+      <button *ngIf="drawer.opened"matTooltip="Close menu" type=button mat-icon-button
+        class="menu-btn" (click)="drawer.toggle()"><mat-icon
+          class="menu-icon">arrow_circle_left</mat-icon></button></mat-toolbar>
     <mat-nav-list>
-      @for (link of links; let i = $index; track i;) {
-      <span class="link-wrapper" (btnValue)="link.name">
-        <button matFlatButton mat-list-item [matMenuTriggerFor]="projects" type="button" [id]="link.id" class="nav-btn"
-          [routerLink]="`/` + link.name" (click)="getActiveRoute(link)">{{link.name}}</button>
-      </span>
-      }<mat-menu #projects="matMenu" xPosition="before">
-        <button mat-menu-item type="button" (click)="btnValue.set('syntax')">Syntax Gym</button>
-        <button mat-menu-item type="button">Event Visualizer</button>
-      </mat-menu>
+      <!-- Using *ngIf for conditional rendering -->
+      <div *ngIf="links">
+        <div mat-list-item class="link-wrapper"><button mat-button btnValue="home" type="button" id="home-id"
+            class="nav-btn home-btn" (click)="getActiveRoute(links[1])" [routerLink]="`/`">Home</button>
+        </div>
+
+        <div mat-list-item class="link-wrapper project-wrapper">
+          <button mat-button btnValue="projects" type="button" id="project-id" class="nav-btn projects-btn"
+            (click)="expandProjects($event);getActiveRoute(links[2])"
+            [routerLink]="`/projects`"><span>Projects</span></button>
+          <mat-icon class="expand-btn-icon" (click)="expandProjects($event)">arrow_drop_down</mat-icon>
+
+        </div>
+        <mat-list class="project-list" *ngIf="isExpanded">
+          <div mat-list-item class="link-wrapper">
+            <button mat-button class="syntax-btn" type="button" [routerLink]="`projects/syntax`"
+              (click)="btnValue.set('syntax')">Syntax
+              Gym</button>
+          </div>
+          <div mat-list-item class="link-wrapper">
+            <button mat-button class="evisualizer-btn" type="button" (click)="btnValue.set('event-visualizer')">Event
+              Visualizer</button>
+          </div>
+        </mat-list>
+
+        <div mat-list-item class="link-wrapper"><button mat-button btnValue="Resume" type="button" id="resume-id"
+            class="nav-btn resume-btn" (click)="getActiveRoute(links[3])" [routerLink]="`/resume`">Resume</button>
+        </div>
+
+        <div mat-list-item class="link-wrapper"><button mat-button btnValue="Contact" type="button" id="contact-id"
+            class="nav-btn contact-btn" (click)="getActiveRoute(links[4])" [routerLink]="`/contact`">Contact</button>
+        </div>
+      </div>
+      <!-- Mat Menu Trigger -->
 
     </mat-nav-list>
   </mat-sidenav>
+
   <mat-sidenav-content>
-    <mat-toolbar color="primary">
-      @if (isHandset$ | async) {
-      <button type="button" class="nav-toggle" aria-label="Toggle sidenav" matIconButton (click)="drawer.toggle()">
-        <mat-icon class="nav-toggle" aria-label="Side nav toggle icon">menu</mat-icon>
+    <mat-toolbar>
+      <!-- Using *ngIf for conditionally showing the button -->
+      <button type="button" *ngIf="!drawer.opened" class="nav-toggle" aria-label="Toggle sidenav" matIconButton
+        (click)="drawer.toggle()">
+        <mat-icon class="nav-toggle" aria-label="Side nav toggle icon">arrow_circle_right</mat-icon>
       </button>
-      }
-      <span>pfolio</span>
+      <span>G.Fisher</span>
     </mat-toolbar>
-    <!-- Add Content Here -->
 
-    @if(isActive) {
+    <!-- Using *ngIf to load content conditionally -->
+    <ng-container *ngIf="isActive">
+      <ng-container *ngComponentOutlet="currentComponent"></ng-container>
+    </ng-container>
 
-
-    <ng-container *ngComponentOutlet="currentComponent" currentId="currentId.set(idToUpdate)"></ng-container>
-
-
-    }
-    <router-outlet>
-    </router-outlet>
-
-
+    <router-outlet></router-outlet>
 
     <div>placeholder container text</div>
 

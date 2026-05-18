@@ -16,7 +16,6 @@ export const routes: Routes = [
         path: 'projects',
         component: ProjectsComponent,
         children: [
-          { path: '', redirectTo: 'syntax', pathMatch: 'full' },
           { path: 'syntax', component: Syntax },
           { path: 'resume', component: Resume },
         ]

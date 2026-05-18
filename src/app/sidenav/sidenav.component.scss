@@ -1,24 +1,180 @@
+@use '@angular/material'as mat;
+
 .sidenav-container {
   height: 100%;
 }
 
 .sidenav {
   width: 200px;
+  background-color: pink;
+  overflow: hidden;
+}
+
+
+
+mat-sidenav-content {
+  background-color: white;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+mat-toolbar {
+  display: flex;
 }
 
 .sidenav .mat-toolbar {
   background: inherit;
+  justify-content: space-between;
+  align-items: center;
+
 }
 
-.mat-toolbar.mat-primary {
+.mat-toolbar .mat-primary {
   position: sticky;
   top: 0;
   z-index: 1;
 }
 
+button.nav-toggle {
+  width: 25%;
+  height: 25%;
+  display: block;
+}
 
 .nav-toggle {
+  width: 25%;
+  height: 25%;
+}
+
+.nav-btn {
+  display: block;
   width: 100%;
   height: 100%;
+  text-align: start;
+  margin-bottom: 2rem;
+  @include mat.button-overrides((text-label-text-size: 2rem,
+      text-label-text-color: black))
+}
+
+.mat-toolbar:not(m.mat-toolbar.tool-menu) {
+  margin-bottom: 3rem;
+}
+
+.menu-icon {
+  width: 100%;
+  height: 100%;
+}
+
+mat-toolbar.tool-menu {
+  display: flex;
+  height: auto;
+  width: 100%;
+  margin: .45rem auto 0 auto;
+  font-size: 1.5rem;
+  font-family: 'Outfit', sans-serif;
+  padding-top: 0;
+  padding-left: 20px;
+
+}
+
+.tool-menu {
+  justify-content: flex-start;
+  align-items: start;
+}
+
+.link-wrapper {
+  display: flex;
+  padding-left: 8px;
+}
+
+div.project-wrapper {
+  margin-bottom: 0;
+}
+
+.project-wrapper {
+  height: 25%;
+  object-fit: contain;
+  justify-content: center;
+  align-items: stretch;
+  //vertical-align: text-top;
+  gap: .05rem;
+}
+
+button.nav-toggle,
+mat-icon.expand-btn {
+  display: flex;
+  width: 25%;
+  height: 25%;
   padding: 1rem 0;
+}
+
+button.nav-toggle {
+  font-weight: 600;
+}
+
+.nav-toggle,
+.expand-btn {
+  display: block;
+  justify-content: center;
+  align-items: flex-start;
+
+}
+
+mat-icon.expand-btn-icon {
+  border-radius: 50%;
+  padding-left: 0;
+  padding-right: 3rem;
+  margin: 0 auto;
+  background-color: transparent;
+  vertical-align: text-top;
+}
+
+
+
+.expand-btn-icon:hover {
+  color: var(--mat-sys-tertiary);
+  transform: scale(1.5);
+
+
+}
+
+.expand-btn-icon {
+  width: 25%;
+  height: 25%;
+  vertical-align: top;
+  font-size: 28px;
+  margin: 0;
+  padding-left: .15rem;
+
+}
+
+.evisualizer-btn,
+syntax-btn {
+  display: block;
+}
+
+
+mat-list.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 16px;
+  padding-top: 0;
+  margin-top: 0;
+  @include mat.button-overrides((text-label-text-size: 1.25rem,
+      text-label-text-color: black,
+      text-label-text-font: "Outfit, sans-serif"
+    ))
+}
+
+.project-list {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.project-list div.mat-list-item {
+  margin-top: 0;
+  font-style: italic;
+  font-weight: regular;
+  font-family: 'Outfit', sans-serif;
+
 }

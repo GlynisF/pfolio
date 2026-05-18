@@ -10,6 +10,21 @@
 
 $port-sans: (--port-sans);
 
+.outfit-outfit {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+
+.urbanist-urbanist {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -34,6 +49,9 @@ html {
     typography: Roboto,
     density: 0,
   ));
+
+  
+  
 }
 
 body {
@@ -46,7 +64,7 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-background);
+  background-color: white;
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
   margin: 0;
@@ -54,7 +72,7 @@ body {
 /* You can add global styles to this file, and also import other style files */
 
 html, body { height: 100vh; }
-body { margin: 0; font-family:  "Roboto Mono", 'Oufit', 'Urbanist', 'Lato', "Helvetica Neue", sans-serif; background-color: var(--mat-sys-surface-dark); }
+body { margin: 0; font-family:  'Roboto', 'Inter', 'Lato', "Helvetica Neue", sans-serif; }
 footer {text-align: center;}
 
 .lexend-regular {
@@ -132,6 +150,10 @@ footer {text-align: center;}
   vertical-align: text-bottom;
 }
 
+.sidenav {
+  background-color: white;
+}
+
 .footer {
   display: flex;
   justify-content:center;
@@ -174,3 +196,5 @@ mat-toolbar.footer {
    letter-spacing: .05rem;
    vertical-align: middle;
 }
+
+

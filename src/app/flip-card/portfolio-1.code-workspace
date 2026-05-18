@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../portfolio-1"
+		},
+		{
+			"path": "../../../.."
+		}
+	],
+	"settings": {
+		"yaml.format.printWidth": 120,
+		"editor.fontSize": 16,
+		"remote.autoForwardPortsFallback": 2
+	}
+}
